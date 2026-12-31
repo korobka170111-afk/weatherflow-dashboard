@@ -7,7 +7,7 @@ from flask import Flask, render_template, request, jsonify
 app = Flask(__name__)
 
 # API-ключ OpenWeatherMap
-API_KEY = '24d5f0c7c1ca55195fbbae3604c6355c'
+API_KEY = 'api'
 
 BASE_URL = 'https://api.openweathermap.org/data/2.5'
 GEO_URL = 'https://api.openweathermap.org/geo/1.0'
