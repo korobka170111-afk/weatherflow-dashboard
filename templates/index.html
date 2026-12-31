@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Weather Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Шапка -->
+    <header class="header">
+
+        <div class="logo">
+            <span class="logo-icon">☀</span>
+            <div>
+                <h1>Weather<span>Flow</span></h1>
+                <p>Погодная панель</p>
+            </div>
+        </div>
+
+        <div class="search-wrapper">
+
+            <form id="searchForm" class="search-box">
+
+                <span class="search-icon">⌕</span>
+
+                <input
+                    type="text"
+                    id="citySearch"
+                    placeholder="Найти город..."
+                    autocomplete="off"
+                >
+
+                <button type="submit" id="searchButton">
+                    Найти
+                </button>
+
+            </form>
+
+            <div id="searchResults" class="search-results"></div>
+
+        </div>
+
+    </header>
+
+
+    <!-- Заголовок -->
+    <section class="section-heading">
+
+        <div>
+            <span class="eyebrow">ПОГОДА СЕЙЧАС</span>
+            <h2>Погода в городах</h2>
+            <p>Актуальная информация о погоде в выбранных городах</p>
+        </div>
+
+        <div class="update-info">
+            <span class="status-dot"></span>
+            <span id="lastUpdate">Загрузка...</span>
+        </div>
+
+    </section>
+
+
+    <!-- Избранное -->
+    <section id="favoritesSection" class="favorites-section hidden">
+
+        <div class="section-heading compact-heading">
+            <div>
+                <span class="eyebrow">ВАША КОЛЛЕКЦИЯ</span>
+                <h2>★ Избранное</h2>
+            </div>
+        </div>
+
+        <div id="favoritesGrid" class="weather-grid"></div>
+
+    </section>
+
+
+    <!-- Основная сетка городов -->
+    <section>
+
+        <div id="weatherGrid" class="weather-grid">
+
+            <div class="loading">
+                Загружаем данные о погоде...
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- График -->
+    <section class="forecast-section">
+
+        <div class="forecast-header">
+
+            <div>
+                <span class="eyebrow">ПРОГНОЗ</span>
+                <h2>Температура на 5 дней</h2>
+                <p id="forecastCity">Выберите город</p>
+            </div>
+
+            <div class="chart-legend">
+                <span>
+                    <i class="legend-dot min-dot"></i>
+                    Минимальная
+                </span>
+
+                <span>
+                    <i class="legend-dot max-dot"></i>
+                    Максимальная
+                </span>
+            </div>
+
+        </div>
+
+        <div class="chart-container">
+
+            <canvas id="weatherChart"></canvas>
+
+            <div id="chartLoading" class="chart-loading hidden">
+                Загружаем прогноз...
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Уведомления -->
+    <div id="notification" class="notification hidden"></div>
+
+
+    <!-- Подвал -->
+    <footer class="footer">
+        <p>WeatherFlow © 2026</p>
+        <p>Данные предоставлены OpenWeatherMap</p>
+    </footer>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
